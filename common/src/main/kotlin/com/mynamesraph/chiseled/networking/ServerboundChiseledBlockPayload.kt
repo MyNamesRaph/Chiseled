@@ -23,7 +23,7 @@ data class ServerboundChiseledBlockPayload(val blockPos: BlockPos, val blockCorn
         )
 
         val STREAM_CODEC: StreamCodec<ByteBuf, ServerboundChiseledBlockPayload> = StreamCodec.composite(
-            ByteBufCodecs.fromCodec(BlockPos.CODEC),
+            BlockPos.STREAM_CODEC,
             ServerboundChiseledBlockPayload::blockPos,
             ByteBufCodecs.BYTE,
             ServerboundChiseledBlockPayload::blockCornerOrdinal,
