@@ -69,7 +69,7 @@ class ChiseledBlock(properties: Properties) : Block(properties.dynamicShape().no
     }
 
     override fun getFluidState(state: BlockState): FluidState {
-        return if (state.getValue(BlockStateProperties.WATERLOGGED)) Fluids.WATER.getSource(false)
+        return if (state.getValue(BlockStateProperties.WATERLOGGED)) Fluids.WATER.source
         else super.getFluidState(state)
     }
 

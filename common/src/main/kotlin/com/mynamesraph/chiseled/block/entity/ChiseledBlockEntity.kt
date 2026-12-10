@@ -5,6 +5,7 @@ import com.mynamesraph.chiseled.block.ChiseledBlock
 import com.mynamesraph.chiseled.platform.Services
 import com.mynamesraph.chiseled.registry.ChiseledBlockEntities
 import net.minecraft.core.BlockPos
+import net.minecraft.core.HolderGetter
 import net.minecraft.core.HolderLookup
 import net.minecraft.nbt.CompoundTag
 import net.minecraft.network.protocol.Packet
@@ -71,7 +72,7 @@ class ChiseledBlockEntity(
         return ClientboundBlockEntityDataPacket.create(this)
     }
 
-    override fun getUpdateTag(registries: HolderLookup.Provider): CompoundTag {
+    override fun getUpdateTag(registries: HolderGetter.Provider): CompoundTag {
         return saveWithoutMetadata(registries)
     }
 }
