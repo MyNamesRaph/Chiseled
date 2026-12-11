@@ -3,10 +3,12 @@ package com.mynamesraph.chiseled.platform
 import com.mynamesraph.chiseled.platform.services.PlatformHelper
 import com.mynamesraph.chiseled.registry.ChiseledBlockEntities
 import com.mynamesraph.chiseled.registry.ChiseledBlocks
+import com.mynamesraph.chiseled.registry.ChiseledLootContextParamSets
 import com.mynamesraph.chiseled.registry.NeoBlockEntities
 import com.mynamesraph.chiseled.registry.NeoBlocks
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload
 import net.minecraft.server.level.ServerPlayer
+import net.minecraft.util.context.ContextKeySet
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.entity.BlockEntity
 import net.minecraft.world.level.block.entity.BlockEntityType
@@ -50,4 +52,6 @@ class NeoForgePlatformHelper : PlatformHelper {
         get() {
             return NeoBlockEntities.map.mapValues { it.value.get() }
         }
+    override val contextKeySetMap: Map<ChiseledLootContextParamSets, ContextKeySet>
+        get() = TODO("Not yet implemented")
 }
