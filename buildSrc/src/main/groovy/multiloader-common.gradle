@@ -1,10 +1,8 @@
-import org.jetbrains.dokka.gradle.DokkaTaskPartial
-
 plugins {
     id 'java-library'
     id 'maven-publish'
     id "org.jetbrains.kotlin.jvm"
-    id "org.jetbrains.dokka"
+    id "org.jetbrains.dokka-javadoc"
 }
 
 base {
@@ -83,15 +81,15 @@ jar {
     }
 }
 
-tasks.withType(DokkaTaskPartial).configureEach {
+dokka {
     dokkaSourceSets.configureEach {
-        includeNonPublic = false
         skipDeprecated = false
         reportUndocumented = false
         jdkVersion = Integer.parseInt(libs.versions.java.get())
         sourceRoots.from(sourceSets.main.allSource)
     }
 }
+
 
 // Prevent the default javadoc task from running, as Dokka is
 // responsible for generating the docs now
@@ -101,8 +99,8 @@ tasks.named("javadoc", Javadoc) {
 
 // Make the javadoc jar take in the Dokka output
 tasks.named("javadocJar", Jar) {
-    dependsOn(tasks.named("dokkaJavadoc"))
-    from(tasks.named("dokkaJavadoc"))
+    dependsOn(tasks.named("dokkaGeneratePublicationJavadoc"))
+    from(tasks.named("dokkaGeneratePublicationJavadoc"))
 }
 
 processResources {

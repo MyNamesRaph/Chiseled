@@ -3,7 +3,7 @@ java = "25"
 kotlin = "2.5.0"
 moddev = "2.0.150"
 loom = "1.19-SNAPSHOT"
-dokka = "1.9.20"
+dokka = "2.3.1"
 
 minecraft = "26.4"
 minecraftRange = "[26.4, 27.1)"
